@@ -1,0 +1,9 @@
+worker.js
+wrangler.jsonc
+README.md
+EDITING-GUIDE.txt
+.gitignore
+.assetsignore
+.git/
+.vscode/
+node_modules/

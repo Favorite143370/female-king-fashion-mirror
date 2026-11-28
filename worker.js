@@ -30,6 +30,15 @@ function errorPage(message, status) {
 
 export default {
   async fetch(request, env) {
+    const requestUrl = new URL(request.url);
+    if (!requestUrl.pathname.startsWith("/api/")) {
+      return env.ASSETS.fetch(request);
+    }
+
+    if (requestUrl.pathname !== "/api/appointment") {
+      return new Response("Not found", { status: 404 });
+    }
+
     if (request.method !== "POST") {
       return new Response("Method not allowed", {
         status: 405,
@@ -55,7 +64,7 @@ export default {
       return errorPage("Please complete the security check and submit the form again.", 400);
     }
 
-    const siteUrl = new URL(request.url);
+    const siteUrl = requestUrl;
     const verificationData = new URLSearchParams({
       secret: env.TURNSTILE_SECRET_KEY,
       response: token,
