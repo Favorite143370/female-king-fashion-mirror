@@ -1,6 +1,6 @@
 /* WEBSITE SETTINGS: update the values in this section before publishing. */
 const BUSINESS = {
-  whatsapp: "https://wa.me/2349018160955", // international format, digits only
+  whatsapp: "2348112623375", // international format, digits only
   address: "100 Owerri Road, Okigwe 470103, Imo, Nigeria",
   facebook: "https://web.facebook.com/phinamiracle.chinma",
   tiktok: "https://www.tiktok.com/@phinamiraclechinma39",
@@ -22,11 +22,17 @@ const reviews = [
   { name: "Customer review", detail: "", text: "Omo I love your sister hand work. If you see how happy I was yesterday, Omo, it gave me joy. At a time I was saying, how I wish I met her long ago.", image: "assets/reviews/review-3.jpg" }
 ];
 
-const wa = (message) => `https://wa.me/2349018160955?text=${encodeURIComponent(message)}`;
+const wa = (message) => `https://wa.me/${BUSINESS.whatsapp}?text=${encodeURIComponent(message)}`;
 document.querySelectorAll('.whatsapp-link').forEach(link => {
   link.href = wa('Hello Female King Fashion Mirror, I would like to make an enquiry.');
   link.target = '_blank'; link.rel = 'noopener';
 });
+
+const appointmentForm = document.querySelector('.appointment-form');
+if (appointmentForm) {
+  const redirectField = appointmentForm.querySelector('input[name="_next"]');
+  if (redirectField) redirectField.value = new URL('thank-you.html', window.location.href).href;
+}
 
 // Build five image slots per collection. Add the named files in assets/collections/<category>/.
 const groups = document.getElementById('collection-groups');

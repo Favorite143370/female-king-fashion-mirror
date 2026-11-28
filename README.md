@@ -34,6 +34,8 @@ The appointment, measurement and newsletter forms send submissions to `femalekin
 
 The appointment form is a request, not a confirmed booking. Customers can leave unknown measurements blank, select one unit for all entries, or arrange to be measured in person. Newsletter signup is voluntary and includes an opt-in checkbox; provide a working unsubscribe process before sending newsletter updates.
 
+After FormSubmit accepts an appointment request, customers are redirected to `thank-you.html`, where they can continue to WhatsApp or return to the homepage. The confirmation-page WhatsApp button uses the same business number as the site links in `script.js`; update both if the number changes.
+
 The measurement form asks the customer to choose Pants, Baby gown, Gown, Skirt or Shirt, then reveals only that garment's checklist. Hidden garment fields are excluded from the submission. A short measuring guide is included above the fields.
 
 ## Edit the brand story and contact text
