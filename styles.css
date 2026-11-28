@@ -228,8 +228,19 @@ footer small {
 }
 
 .confirmation-card h1 {
-    margin: 10px 0 16px;
-    font-size: clamp(36px, 6vw, 54px);
+    margin: 10px 0 22px;
+    font-size: clamp(21px, 3.8vw, 28px);
+    line-height: 1.35;
+}
+
+.confirmation-emoji {
+    margin: 0 0 16px;
+    color: var(--gold);
+    font-size: 32px;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: 0;
+    text-shadow: 0 1px 2px #39231666;
 }
 
 .confirmation-card > p:not(.eyebrow) {

@@ -35,6 +35,8 @@
         rel="stylesheet"
     >
 
+    <link rel="preconnect" href="https://challenges.cloudflare.com">
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 
     <!-- =================================
          3. CSS STYLESHEET
@@ -409,7 +411,7 @@
 
             <form
                 class="appointment-form"
-                action="https://formsubmit.co/femalekingfashionmirror@gmail.com"
+                action="/api/appointment"
                 method="POST"
             >
                 <input type="hidden" name="_subject" value="New Tailoring Appointment Request">
@@ -470,6 +472,10 @@
                         <input type="checkbox" id="appointment-consent" name="Contact Consent" value="Agreed to be contacted about appointment" required>
                         <span>I agree that Female King Fashion Mirror may contact me about this appointment request.</span>
                     </label>
+                </div>
+
+                <div class="full-width">
+                    <div class="cf-turnstile" data-sitekey="0x4AAAAAAGX6ARb47VMIJY6K" data-action="appointment" data-theme="light"></div>
                 </div>
 
                 <button type="submit" class="btn btn-dark">Request an appointment</button>

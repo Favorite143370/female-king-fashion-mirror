@@ -1,0 +1,148 @@
+const FORM_SUBMIT_URL = "https://formsubmit.co/femalekingfashionmirror@gmail.com";
+const TURNSTILE_VERIFY_URL = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
+
+function errorPage(message, status) {
+  return new Response(
+    `<!DOCTYPE html>
+    <html lang="en">
+      <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Appointment request issue | Female King Fashion Mirror</title>
+      </head>
+      <body>
+        <main>
+          <h1>We couldn't complete your appointment request</h1>
+          <p>${message}</p>
+          <a href="/#appointment">Return to the appointment form</a>
+        </main>
+      </body>
+    </html>`,
+    {
+      status,
+      headers: {
+        "Content-Type": "text/html; charset=utf-8",
+        "Cache-Control": "no-store"
+      }
+    }
+  );
+}
+
+export default {
+  async fetch(request, env) {
+    if (request.method !== "POST") {
+      return new Response("Method not allowed", {
+        status: 405,
+        headers: { Allow: "POST" }
+      });
+    }
+
+    if (!env.TURNSTILE_SECRET_KEY) {
+      console.error("Missing TURNSTILE_SECRET_KEY Worker secret.");
+      return errorPage("The security check is temporarily unavailable. Please try again later.", 500);
+    }
+
+    let formData;
+    try {
+      formData = await request.formData();
+    } catch (error) {
+      console.error("Could not read the appointment form submission.");
+      return errorPage("The submitted form could not be read. Please return to the form and try again.", 400);
+    }
+
+    const token = formData.get("cf-turnstile-response");
+    if (typeof token !== "string" || !token) {
+      return errorPage("Please complete the security check and submit the form again.", 400);
+    }
+
+    const siteUrl = new URL(request.url);
+    const verificationData = new URLSearchParams({
+      secret: env.TURNSTILE_SECRET_KEY,
+      response: token,
+      idempotency_key: crypto.randomUUID()
+    });
+    const clientIp = request.headers.get("CF-Connecting-IP");
+    if (clientIp) verificationData.set("remoteip", clientIp);
+
+    let verification;
+    try {
+      const verificationResponse = await fetch(TURNSTILE_VERIFY_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: verificationData
+      });
+      if (!verificationResponse.ok) {
+        console.error("Turnstile verification returned HTTP", verificationResponse.status);
+        return errorPage("The security check could not be completed. Please try again later.", 502);
+      }
+      verification = await verificationResponse.json();
+    } catch (error) {
+      console.error("Could not complete the Turnstile verification request.");
+      return errorPage("The security check could not be completed. Please try again later.", 502);
+    }
+
+    if (
+      !verification.success ||
+      verification.hostname !== siteUrl.hostname ||
+      verification.action !== "appointment"
+    ) {
+      return errorPage("The security check expired or could not be verified. Please return to the form and try again.", 403);
+    }
+
+    formData.delete("cf-turnstile-response");
+
+    const thankYouUrl = new URL("../thank-you.html", siteUrl);
+    formData.set("_next", thankYouUrl.href);
+    formData.set("_captcha", "false");
+
+    const formSubmitData = new URLSearchParams();
+    for (const [name, value] of formData.entries()) {
+      if (typeof value !== "string") {
+        return errorPage("This form contains an unsupported field. Please contact us for help.", 400);
+      }
+      formSubmitData.append(name, value);
+    }
+
+    let formSubmitResponse;
+    try {
+      formSubmitResponse = await fetch(FORM_SUBMIT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: formSubmitData,
+        redirect: "manual"
+      });
+    } catch (error) {
+      console.error("Could not forward the appointment request to FormSubmit.");
+      return errorPage("We couldn't send your request just now. Please try again later.", 502);
+    }
+
+    if (formSubmitResponse.status >= 300 && formSubmitResponse.status < 400) {
+      const location = formSubmitResponse.headers.get("Location");
+      if (!location) {
+        console.error("FormSubmit returned a redirect without a Location header.");
+        return errorPage("We couldn't confirm that your request was received. Please contact us before submitting again.", 502);
+      }
+
+      const destination = new URL(location, FORM_SUBMIT_URL);
+      if (destination.origin !== siteUrl.origin || destination.pathname !== thankYouUrl.pathname) {
+        console.error("FormSubmit returned an unexpected redirect.");
+        return errorPage("We couldn't confirm that your request was received. Please contact us before submitting again.", 502);
+      }
+
+      return Response.redirect(thankYouUrl.href, 303);
+    }
+
+    if (!formSubmitResponse.ok) {
+      console.error("FormSubmit returned HTTP", formSubmitResponse.status);
+      return errorPage("We couldn't send your request just now. Please try again later.", 502);
+    }
+
+    return new Response(formSubmitResponse.body, {
+      status: formSubmitResponse.status,
+      headers: {
+        "Content-Type": formSubmitResponse.headers.get("Content-Type") || "text/html; charset=utf-8",
+        "Cache-Control": "no-store"
+      }
+    });
+  }
+};
