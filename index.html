@@ -1,0 +1,1076 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- =================================
+         1. PAGE SETTINGS
+    ================================== -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <meta
+        name="description"
+        content="Female King Fashion Mirror — fashion design, women's and children's wear, fabrics, wedding gown rentals and fashion training."
+    >
+
+    <meta name="theme-color" content="#f7f1e8">
+
+    <title>Female King Fashion Mirror | Dress like a queen</title>
+
+
+    <!-- =================================
+         2. GOOGLE FONTS
+    ================================== -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <!-- =================================
+         3. CSS STYLESHEET
+    ================================== -->
+    <link rel="stylesheet" href="styles.css">
+
+</head>
+
+
+<body>
+
+    <!-- =================================
+         4. HEADER / NAVIGATION
+    ================================== -->
+    <header class="header">
+
+        <!-- Brand Logo -->
+        <a
+            class="brand"
+            href="#home"
+            aria-label="Female King Fashion Mirror home"
+        >
+            <img
+                src="assets/brand/female-king-logo.png"
+                alt="Female King Fashion Mirror logo"
+            >
+
+            <span>
+                FEMALE KING
+                <small>FASHION MIRROR</small>
+            </span>
+        </a>
+
+
+        <!-- Mobile Menu Button -->
+        <button
+            class="menu-toggle"
+            aria-expanded="false"
+            aria-label="Open menu"
+        >
+            ☰
+        </button>
+
+
+        <!-- Navigation Links -->
+        <nav class="nav">
+
+            <a href="#about">Our story</a>
+
+            <a href="#collections">Collections</a>
+
+            <a href="#services">Services</a>
+
+            <a href="#appointment">Book an appointment</a>
+
+            <a href="#reviews">Reviews</a>
+
+            <a href="#visit">Visit us</a>
+
+            <a href="#contact">Contact</a>
+
+        </nav>
+
+        <!-- Header Enquiry Button -->
+        <a
+            class="header-button whatsapp-link"
+            href="#appointment"
+        >
+            Make an enquiry ↗
+        </a>
+
+    </header>
+
+    <!-- =================================
+         5. MAIN WEBSITE CONTENT
+    ================================== -->
+    <main>
+
+        <!-- =================================
+             5A. HOMEPAGE / HERO SECTION
+        ================================== -->
+        <section class="hero" id="home">
+
+            <!-- Welcome Text -->
+            <div class="hero-copy">
+
+                <p class="eyebrow">
+                    STYLE · CRAFT · CONFIDENCE
+                </p>
+
+                <h1>
+                    Dress like a queen.
+                    <br>
+                    <em>Reflect like a king.</em>
+                </h1>
+
+                <p class="lead">
+                    Beautifully crafted fashion, thoughtful details
+                    and style experiences for every special moment.
+                </p>
+
+
+                <!-- Homepage Buttons -->
+                <div class="actions">
+
+                    <a
+                        class="btn btn-dark"
+                        href="#collections"
+                    >
+                        Explore collections
+                    </a>
+
+                    <a
+                        class="under-link whatsapp-link"
+                        href="#appointment"
+                    >
+                        Chat with us ↗
+                    </a>
+
+                </div>
+
+
+                <!-- Brand Highlights -->
+                <div class="hero-points">
+
+                    <span>✦ Custom fashion</span>
+
+                    <span>✦ Made with care</span>
+
+                    <span>✦ Personal style</span>
+
+                </div>
+
+            </div>
+
+
+            <!-- Homepage Image -->
+            <div class="hero-visual">
+
+                <img
+                    src="assets/brand/f.jpg"
+                    alt="A customer wearing a red, custom-designed traditional outfit"
+                >
+
+                <div class="hero-stamp">
+                    YOUR STYLE.
+                    <br>
+                    YOUR STORY.
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================
+             5B. BRAND STORY
+        ================================== -->
+        <section
+            class="about section"
+            id="about"
+        >
+
+            <div class="about-art">
+                <img
+                    src="assets/brand/female-king-logo.png"
+                    alt="Female King Fashion Mirror logo"
+                >
+            </div>
+
+            <div>
+                <p class="eyebrow">THE STORY BEHIND THE BRAND</p>
+                <h2>
+                    Created with passion.
+                    <br>
+                    <em>Made for expression.</em>
+                </h2>
+                <p>
+                    Female King Fashion Mirror is a fashion brand
+                    built around creativity, craftsmanship and
+                    confidence. From custom outfits to fabrics,
+                    gown rentals and training, our aim is to help
+                    people express themselves through style.
+                </p>
+                <p class="tiny-note">
+                    Replace this paragraph with the founder’s
+                    personal story whenever you are ready.
+                </p>
+                <a class="under-link whatsapp-link" href="#contact">
+                    Get to know us ↗
+                </a>
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================
+             5C. COLLECTIONS SECTION
+        ================================== -->
+        <section
+            class="section collections"
+            id="collections"
+        >
+
+            <div class="section-top">
+
+                <div>
+
+                    <p class="eyebrow">
+                        FIND YOUR LOOK
+                    </p>
+
+                    <h2>
+                        Explore our collections
+                    </h2>
+
+                </div>
+
+                <p>
+                    Browse the styles and pieces from Female King
+                    Fashion Mirror. Select a photo to enquire
+                    about it.
+                </p>
+
+            </div>
+
+
+            <!-- Collection Pictures Are Generated By script.js -->
+            <div
+                id="collection-groups"
+                class="collection-groups"
+            ></div>
+
+            <dialog id="image-viewer" class="image-viewer">
+                <button type="button" id="viewer-close" aria-label="Close image viewer">×</button>
+                <img id="viewer-image" src="" alt="">
+            </dialog>
+
+        </section>
+
+
+
+        <!-- =================================
+             5D. SERVICES SECTION
+        ================================== -->
+        <section
+            class="services"
+            id="services"
+        >
+
+            <div class="section">
+
+                <p class="eyebrow">
+                    MORE THAN CLOTHING
+                </p>
+
+                <h2>
+                    What we do
+                </h2>
+
+
+                <div class="service-grid">
+
+
+                    <!-- Service 1 -->
+                    <article>
+
+                        <b>01</b>
+
+                        <h3>
+                            Fashion Design & Tailoring
+                        </h3>
+
+                        <p>
+                            Custom outfits thoughtfully made to
+                            suit your measurements, taste and occasion.
+                        </p>
+
+                    </article>
+
+
+                    <!-- Service 2 -->
+                    <article>
+
+                        <b>02</b>
+
+                        <h3>
+                            Women’s & Children’s Wear
+                        </h3>
+
+                        <p>
+                            Fashion pieces for everyday confidence,
+                            celebrations and special moments.
+                        </p>
+
+                    </article>
+
+
+                    <!-- Service 3 -->
+                    <article>
+
+                        <b>03</b>
+
+                        <h3>
+                            Fabrics & Materials
+                        </h3>
+
+                        <p>
+                            Explore fabric options for your next
+                            outfit or creative project.
+                        </p>
+
+                    </article>
+
+
+                    <!-- Service 4 -->
+                    <article>
+
+                        <b>04</b>
+
+                        <h3>
+                            Wedding Gown Rentals
+                        </h3>
+
+                        <p>
+                            Enquire about available gown options
+                            for your memorable day.
+                        </p>
+
+                    </article>
+
+
+                    <!-- Service 5 -->
+                    <article>
+
+                        <b>05</b>
+
+                        <h3>
+                            Fashion Training
+                        </h3>
+
+                        <p>
+                            Practical fashion design and tailoring
+                            training for aspiring creatives.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================
+             5E. CUSTOM TAILORING APPOINTMENT
+        ================================== -->
+        <section class="appointment section" id="appointment">
+            <div class="appointment-intro">
+                <p class="eyebrow">LET'S CREATE YOUR PERFECT LOOK</p>
+                <h2>Book a Tailoring Appointment</h2>
+                <p>
+                    Tell us about your outfit and preferred visit time.
+                    This is a request only; our team will contact you
+                    to confirm availability and discuss the details.
+                </p>
+            </div>
+
+            <form
+                class="appointment-form"
+                action="https://formsubmit.co/femalekingfashionm@mail.com"
+                method="POST"
+            >
+                <input type="hidden" name="_subject" value="New Tailoring Appointment Request">
+                <input type="hidden" name="_template" value="table">
+                <input type="text" name="_honey" class="form-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
+
+                <div class="form-group">
+                    <label for="appointment-name">Full name</label>
+                    <input type="text" id="appointment-name" name="Customer Name" autocomplete="name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="appointment-phone">Phone number</label>
+                    <input type="tel" id="appointment-phone" name="Phone Number" autocomplete="tel" placeholder="e.g. 08012345678" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="appointment-email">Email address</label>
+                    <input type="email" id="appointment-email" name="Customer Email" autocomplete="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="outfit-type">Type of outfit</label>
+                    <select id="outfit-type" name="Outfit Type" required>
+                        <option value="">Select outfit type</option>
+                        <option>Women's wear</option>
+                        <option>Children's wear</option>
+                        <option>Hoodies and joggers</option>
+                        <option>Traditional outfit</option>
+                        <option>Wedding outfit</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="appointment-date">Preferred appointment date</label>
+                    <input type="date" id="appointment-date" name="Preferred Date" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="appointment-time">Preferred time</label>
+                    <select id="appointment-time" name="Preferred Time" required>
+                        <option value="">Select a time</option>
+                        <option>Morning</option>
+                        <option>Afternoon</option>
+                        <option>Evening</option>
+                    </select>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="appointment-details">Tell us about your desired outfit</label>
+                    <textarea id="appointment-details" name="Outfit Description" rows="5" placeholder="Describe the style, occasion, fabric or design you have in mind."></textarea>
+                </div>
+
+                <div class="form-group full-width consent">
+                    <label for="appointment-consent">
+                        <input type="checkbox" id="appointment-consent" name="Contact Consent" value="Agreed to be contacted about appointment" required>
+                        <span>I agree that Female King Fashion Mirror may contact me about this appointment request. My details will be sent to the business by FormSubmit to process this request.</span>
+                    </label>
+                </div>
+
+                <button type="submit" class="btn btn-dark">Request an appointment</button>
+                <p class="tiny-note full-width">
+                    Sending this form does not confirm a booking. We will contact you to agree on a date and time.
+                </p>
+                <p class="tiny-note full-width">
+                    Already have your measurements?
+                    <a class="under-link" href="#measurements">Submit them here ↗</a>
+                </p>
+            </form>
+        </section>
+
+
+
+        <!-- =================================
+             5F. CUSTOMER MEASUREMENTS
+        ================================== -->
+        <section class="measurements section" id="measurements">
+            <div class="appointment-intro">
+                <p class="eyebrow">A BETTER FIT STARTS HERE</p>
+                <h2>Submit Your Measurements</h2>
+                <p>
+                    Already have your measurements? Send them with your
+                    tailoring request. Choose a garment to see its
+                    measurement checklist, then select one unit for all
+                    entries. We can also measure you in person.
+                </p>
+            </div>
+
+            <form
+                class="measurement-form"
+                action="https://formsubmit.co/femalekingfashionm@mail.com"
+                method="POST"
+            >
+                <input type="hidden" name="_subject" value="Customer Tailoring Measurements">
+                <input type="hidden" name="_template" value="table">
+                <input type="text" name="_honey" class="form-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
+
+                <div class="measurement-step full-width">
+                    <span class="measurement-step-number">01</span>
+                    <div>
+                        <h3>Your details</h3>
+                        <p>So our tailoring team can match these measurements to your enquiry.</p>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="measurement-name">Full name</label>
+                    <input type="text" id="measurement-name" name="Customer Name" autocomplete="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="measurement-phone">Phone number</label>
+                    <input type="tel" id="measurement-phone" name="Phone Number" autocomplete="tel" required>
+                </div>
+                <div class="form-group">
+                    <label for="measurement-email">Email address</label>
+                    <input type="email" id="measurement-email" name="Customer Email" autocomplete="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="measurement-outfit">Design or order reference <span class="optional-label">Optional</span></label>
+                    <input type="text" id="measurement-outfit" name="Design or Order Reference" placeholder="e.g. occasion outfit or order number">
+                </div>
+
+                <div class="measurement-step full-width">
+                    <span class="measurement-step-number">02</span>
+                    <div>
+                        <h3>Choose your garment</h3>
+                        <p>We’ll show only the measurements needed for this item.</p>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="measurement-garment">What are we making?</label>
+                    <select id="measurement-garment" name="Garment Type" required>
+                        <option value="">Select a garment</option>
+                        <option value="pants">Pants</option>
+                        <option value="baby-gown">Baby gown</option>
+                        <option value="gown">Gown</option>
+                        <option value="skirt">Skirt</option>
+                        <option value="shirt">Shirt</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="measurement-unit">Measurement unit</label>
+                    <select id="measurement-unit" name="Measurement Unit" required>
+                        <option value="">Choose one</option>
+                        <option value="cm">Centimetres (cm)</option>
+                        <option value="in">Inches (in)</option>
+                    </select>
+                </div>
+                <p class="measurement-status full-width" id="measurement-selection-status" aria-live="polite"></p>
+
+                <details class="measurement-guide full-width">
+                    <summary>How to take your measurements</summary>
+                    <ul>
+                        <li>Use a flexible tape measure and keep it level around your body.</li>
+                        <li>Stand naturally; keep the tape comfortably snug, not tight.</li>
+                        <li>Ask someone to help with lengths and shoulder measurements for a more accurate result.</li>
+                        <li>Use the same unit for every entry. If you are unsure, leave it blank and book an in-person fitting.</li>
+                    </ul>
+                </details>
+
+                <div class="measurement-step full-width">
+                    <span class="measurement-step-number">03</span>
+                    <div>
+                        <h3>Your garment measurements</h3>
+                        <p>Enter the measurements you have. We can confirm anything missing during your fitting.</p>
+                    </div>
+                </div>
+
+                <fieldset class="measurement-group full-width" data-garment="pants" hidden disabled>
+                    <legend>Pants measurements</legend>
+                    <div class="measurement-fields">
+                        <div class="form-group">
+                            <label for="pants-length">Pant length</label>
+                            <input type="number" id="pants-length" name="Pant Length" min="0" step="0.1" inputmode="decimal">
+                        </div>
+                        <div class="form-group">
+                            <label for="pants-waist">Waist circumference</label>
+                            <input type="number" id="pants-waist" name="Waist Circumference" min="0" step="0.1" inputmode="decimal">
+                        </div>
+                        <div class="form-group">
+                            <label for="pants-hip">Hip circumference</label>
+                            <input type="number" id="pants-hip" name="Hip Circumference" min="0" step="0.1" inputmode="decimal">
+                        </div>
+                        <div class="form-group">
+                            <label for="pants-thigh">Thigh circumference</label>
+                            <input type="number" id="pants-thigh" name="Thigh Circumference" min="0" step="0.1" inputmode="decimal">
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset class="measurement-group full-width" data-garment="baby-gown" hidden disabled>
+                    <legend>Baby gown measurements</legend>
+                    <div class="measurement-fields">
+                        <div class="form-group">
+                            <label for="baby-half-length">Half length</label>
+                            <input type="number" id="baby-half-length" name="Half Length" min="0" step="0.1" inputmode="decimal">
+                        </div>
+                        <div class="form-group">
+                            <label for="baby-gown-length">Gown length</label>
+                            <input type="number" id="baby-gown-length" name="Gown Length" min="0" step="0.1" inputmode="decimal">
+                        </div>
+                        <div class="form-group">
+                            <label for="baby-shoulder">Shoulder</label>
+                            <input type="number" id="baby-shoulder" name="Shoulder" min="0" step="0.1" inputmode="decimal">
+                        </div>
+                        <div class="form-group">
+                            <label for="baby-chest">Chest circumference</label>
+                            <input type="number" id="baby-chest" name="Chest Circumference" min="0" step="0.1" inputmode="decimal">
+                        </div>
+                        <div class="form-group">
+                            <label for="baby-waist">Waist circumference</label>
+                            <input type="number" id="baby-waist" name="Waist Circumference" min="0" step="0.1" inputmode="decimal">
+                        </div>
+                        <div class="form-group">
+                            <label for="baby-sleeve-length">Sleeve length</label>
+                            <input type="number" id="baby-sleeve-length" name="Sleeve Length" min="0" step="0.1" inputmode="decimal">
+                        </div>
+                        <div class="form-group">
+                            <label for="baby-round-sleeve">Round sleeve (circumference)</label>
+                            <input type="number" id="baby-round-sleeve" name="Round Sleeve Circumference" min="0" step="0.1" inputmode="decimal">
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset class="measurement-group full-width" data-garment="gown" hidden disabled>
+                    <legend>Gown measurements</legend>
+                    <div class="measurement-fields">
+                        <div class="form-group">
+                            <label for="gown-half-length">Half length</label>
+                            <input type="number" id="gown-half-length" name="Half Length" min="0" step="0.1" inputmode="decimal">
+                        </div>
+                        <div class="form-group">
+                            <label for="gown-full-length">Full length</label>
+                            <input type="number" id="gown-full-length" name="Full Length" min="0" step="0.1" inputmode="decimal">
+                        </div>
+                        <div class="form-group">
+                            <label for="gown-bust">Bust circumference</label>
+                            <input type="number" id="gown-bust" name="Bust Circumference" min="0" step="0.1" inputmode="decimal">
+                        </div>
+                        <div class="form-group">
+                            <label for="gown-waist">Waist circumference</label>
+                            <input type="number" id="gown-waist" name="Waist Circumference" min="0" step="0.1" inputmode="decimal">
+                        </div>
+                        <div class="form-group">
+                            <label for="gown-hip">Hip circumference</label>
+                            <input type="number" id="gown-hip" name="Hip Circumference" min="0" step="0.1" inputmode="decimal">
+                        </div>
+                        <div class="form-group">
+                            <label for="gown-shoulder">Shoulder</label>
+                            <input type="number" id="gown-shoulder" name="Shoulder" min="0" step="0.1" inputmode="decimal">
+                        </div>
+                        <div class="form-group">
+                            <label for="gown-shoulder-bust-point">Shoulder to bust point <span class="field-hint">(shoulder to nipple)</span></label>
+                            <input type="number" id="gown-shoulder-bust-point" name="Shoulder to Bust Point" min="0" step="0.1" inputmode="decimal">
+                        </div>
+                        <div class="form-group">
+                            <label for="gown-shoulder-underbust">Shoulder to underbust</label>
+                            <input type="number" id="gown-shoulder-underbust" name="Shoulder to Underbust" min="0" step="0.1" inputmode="decimal">
+                        </div>
+                        <div class="form-group">
+                            <label for="gown-bust-point-distance">Bust-point distance <span class="field-hint">(nipple to nipple)</span></label>
+                            <input type="number" id="gown-bust-point-distance" name="Bust Point Distance" min="0" step="0.1" inputmode="decimal">
+                        </div>
+                        <div class="form-group">
+                            <label for="gown-sleeve-length">Sleeve length</label>
+                            <input type="number" id="gown-sleeve-length" name="Sleeve Length" min="0" step="0.1" inputmode="decimal">
+                        </div>
+                        <div class="form-group">
+                            <label for="gown-round-sleeve">Round sleeve (circumference)</label>
+                            <input type="number" id="gown-round-sleeve" name="Round Sleeve Circumference" min="0" step="0.1" inputmode="decimal">
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset class="measurement-group full-width" data-garment="skirt" hidden disabled>
+                    <legend>Skirt measurements</legend>
+                    <div class="measurement-fields">
+                        <div class="form-group">
+                            <label for="skirt-length">Skirt length</label>
+                            <input type="number" id="skirt-length" name="Skirt Length" min="0" step="0.1" inputmode="decimal">
+                        </div>
+                        <div class="form-group">
+                            <label for="skirt-waist">Waist circumference</label>
+                            <input type="number" id="skirt-waist" name="Waist Circumference" min="0" step="0.1" inputmode="decimal">
+                        </div>
+                        <div class="form-group">
+                            <label for="skirt-hip">Hip circumference</label>
+                            <input type="number" id="skirt-hip" name="Hip Circumference" min="0" step="0.1" inputmode="decimal">
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset class="measurement-group full-width" data-garment="shirt" hidden disabled>
+                    <legend>Shirt measurements</legend>
+                    <div class="measurement-fields">
+                        <div class="form-group">
+                            <label for="shirt-length">Shirt length</label>
+                            <input type="number" id="shirt-length" name="Shirt Length" min="0" step="0.1" inputmode="decimal">
+                        </div>
+                        <div class="form-group">
+                            <label for="shirt-bust">Bust circumference</label>
+                            <input type="number" id="shirt-bust" name="Bust Circumference" min="0" step="0.1" inputmode="decimal">
+                        </div>
+                        <div class="form-group">
+                            <label for="shirt-waist">Waist circumference</label>
+                            <input type="number" id="shirt-waist" name="Waist Circumference" min="0" step="0.1" inputmode="decimal">
+                        </div>
+                        <div class="form-group">
+                            <label for="shirt-hip">Hip circumference</label>
+                            <input type="number" id="shirt-hip" name="Hip Circumference" min="0" step="0.1" inputmode="decimal">
+                        </div>
+                        <div class="form-group">
+                            <label for="shirt-sleeve-length">Sleeve length</label>
+                            <input type="number" id="shirt-sleeve-length" name="Sleeve Length" min="0" step="0.1" inputmode="decimal">
+                        </div>
+                        <div class="form-group">
+                            <label for="shirt-round-sleeve">Round sleeve (circumference)</label>
+                            <input type="number" id="shirt-round-sleeve" name="Round Sleeve Circumference" min="0" step="0.1" inputmode="decimal">
+                        </div>
+                    </div>
+                </fieldset>
+
+                <div class="form-group full-width">
+                    <label for="measurement-notes">Anything else we should know?</label>
+                    <textarea id="measurement-notes" name="Measurement Notes" rows="4" placeholder="Add fit notes, a measurement not listed here, or the occasion for this outfit."></textarea>
+                </div>
+                <div class="form-group full-width consent">
+                    <label for="measurement-consent">
+                        <input type="checkbox" id="measurement-consent" name="Measurement Consent" value="Agreed to submit measurements for tailoring" required>
+                        <span>I agree to share these measurements with Female King Fashion Mirror for my tailoring enquiry. My details will be sent to the business by FormSubmit for this purpose.</span>
+                    </label>
+                </div>
+
+                <button type="submit" class="btn btn-dark">Send my measurements</button>
+                <p class="tiny-note full-width">
+                    Measurements you leave blank can be taken or confirmed at your appointment.
+                </p>
+            </form>
+        </section>
+
+
+
+        <!-- =================================
+             5G. CUSTOMER REVIEWS SECTION
+        ================================== -->
+        <section
+            class="reviews section"
+            id="reviews"
+        >
+
+            <div class="section-top">
+
+                <div>
+
+                    <p class="eyebrow">
+                        KIND WORDS
+                    </p>
+
+                    <h2>
+                        What our customers say
+                    </h2>
+
+                </div>
+
+                <p>
+                    Real experiences from customers who have
+                    worked with us.
+                </p>
+
+            </div>
+
+
+            <!-- Reviews Are Generated By script.js -->
+            <div
+                id="review-grid"
+                class="review-grid"
+            ></div>
+
+
+            <p class="tiny-note">
+                Customer photos and reviews should only be
+                published with the customer’s permission.
+            </p>
+
+        </section>
+
+
+
+        <!-- =================================
+             5H. NEWSLETTER SUBSCRIPTION
+        ================================== -->
+        <section class="newsletter section" id="newsletter">
+            <div class="newsletter-copy">
+                <p class="eyebrow">A LITTLE STYLE IN YOUR INBOX</p>
+                <h2>Get fashion updates</h2>
+                <p>
+                    Hear about new collections, available fabrics,
+                    special offers and studio news. Subscribe only if
+                    you would like to receive these updates.
+                </p>
+            </div>
+            <form
+                class="newsletter-form"
+                action="https://formsubmit.co/femalekingfashionm@mail.com"
+                method="POST"
+            >
+                <input type="hidden" name="_subject" value="Newsletter Subscription Request">
+                <input type="hidden" name="_template" value="table">
+                <input type="text" name="_honey" class="form-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
+                <div class="form-group">
+                    <label for="newsletter-email">Your email address</label>
+                    <input type="email" id="newsletter-email" name="Subscriber Email" autocomplete="email" placeholder="you@example.com" required>
+                </div>
+                <div class="form-group consent">
+                    <label for="newsletter-consent">
+                        <input type="checkbox" id="newsletter-consent" name="Newsletter Consent" value="Opted in to receive fashion updates" required>
+                        <span>I agree to receive occasional fashion and business updates. I can unsubscribe at any time by contacting us.</span>
+                    </label>
+                </div>
+                <button type="submit" class="btn btn-dark">Subscribe</button>
+                <p class="tiny-note">
+                    Your email will be sent to the business through FormSubmit for subscription follow-up.
+                </p>
+            </form>
+        </section>
+
+
+
+        <!-- =================================
+             5I. PHYSICAL ADDRESS / GOOGLE MAP
+        ================================== -->
+        <section
+            class="visit section"
+            id="visit"
+        >
+
+            <div class="section-top">
+
+                <div>
+
+                    <p class="eyebrow">
+                        COME SAY HELLO
+                    </p>
+
+                    <h2>
+                        Visit our studio
+                    </h2>
+
+                </div>
+
+                <p>
+                    We would love to hear from you. Contact us
+                    to confirm our location and arrange a visit.
+                </p>
+
+            </div>
+
+
+            <div class="visit-grid">
+
+
+                <!-- Business Address -->
+                <div class="visit-info">
+
+                    <div class="pin">
+                        ⌖
+                    </div>
+
+                    <h3>
+                        Find Female King Fashion Mirror
+                    </h3>
+
+                    <p id="address-display">
+                        Business address to be confirmed.
+                    </p>
+
+                    <p class="tiny-note">
+                        Please contact us to confirm visiting hours
+                        and availability before you come by.
+                    </p>
+
+                    <a
+                        class="btn btn-dark"
+                        id="directions-link"
+                        href="#contact"
+                        target="_blank"
+                        rel="noopener"
+                    >
+                        Get directions ↗
+                    </a>
+
+                </div>
+
+
+                <!-- Google Map -->
+                <div class="map-wrap">
+
+                    <iframe
+                        id="map-frame"
+                        title="Female King Fashion Mirror map"
+                        src="about:blank"
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"
+                    ></iframe>
+
+
+                    <!-- Map Placeholder -->
+                    <div
+                        class="map-placeholder"
+                        id="map-placeholder"
+                    >
+
+                        <span>⌖</span>
+
+                        <strong>
+                            Google Map will appear here
+                        </strong>
+
+                        <small>
+                            Add the confirmed address in script.js
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================
+             5J. SOCIAL MEDIA SECTION
+        ================================== -->
+        <section class="social section">
+
+            <p class="eyebrow">
+                FOLLOW OUR JOURNEY
+            </p>
+
+            <h2>
+                Stay connected
+            </h2>
+
+            <p>
+                Follow our pages for new designs, collections
+                and updates.
+            </p>
+
+
+            <!-- Social Links Generated By script.js -->
+            <div
+                class="social-links"
+                id="social-links"
+            ></div>
+
+        </section>
+
+
+
+        <!-- =================================
+             5K. CONTACT / WHATSAPP SECTION
+        ================================== -->
+        <section
+            class="contact"
+            id="contact"
+        >
+
+            <div class="contact-inner">
+
+                <p class="eyebrow">
+                    LET’S CREATE SOMETHING BEAUTIFUL
+                </p>
+
+                <h2>
+                    Have an outfit in mind?
+                </h2>
+
+                <p>
+                    Tell us what you are looking for. We’ll be happy
+                    to discuss your style, fabric, rental or
+                    training enquiry.
+                </p>
+
+                <a
+                    class="btn btn-light whatsapp-link"
+                    href="#"
+                >
+                    Start a WhatsApp conversation ↗
+                </a>
+
+                <small>
+                    We are committed to giving you the best service possible. Please allow up to 24 hours for us to respond to your enquiry. Thank you for choosing Female King Fashion Mirror.
+                </small>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+
+    <!-- =================================
+         6. FOOTER SECTION
+    ================================== -->
+    <footer>
+
+        <!-- Footer Logo -->
+        <a
+            class="footer-brand"
+            href="#home"
+        >
+
+            <img
+                src="assets/brand/female-king-logo.png"
+                alt="Female King Fashion Mirror logo"
+            >
+
+        </a>
+
+
+        <!-- Brand Slogan -->
+        <p>
+            Dress like a queen and reflect like a king.
+        </p>
+
+
+        <!-- Footer Navigation -->
+        <div class="footer-nav">
+
+            <a href="#collections">Collections</a>
+
+            <a href="#reviews">Reviews</a>
+
+            <a href="#visit">Visit us</a>
+
+            <a href="#contact">Contact</a>
+
+        </div>
+
+       <!-- CAC Registration Details -->
+<small class="cac-details">
+    CAC Registration No: BN 7498782
+</small>
+
+<!-- Copyright -->
+<small>
+    © <span id="year"></span> Female King Fashion Mirror. All rights reserved.
+</small>
+
+    </footer>
+
+
+
+    <!-- =================================
+         7. JAVASCRIPT FILE
+    ================================== -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>

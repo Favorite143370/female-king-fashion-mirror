@@ -1,0 +1,9 @@
+QUICK GUIDE
+
+1. Open script.js to edit WhatsApp, social media links and public address.
+2. Add 5 photos per collection using the exact filenames listed in README.md.
+3. Edit the reviews array in script.js and add approved customer photos.
+4. Replace the About paragraph in index.html with the real brand story.
+5. Open index.html in your browser to preview.
+
+Do not publish sample reviews as real customer feedback. Confirm the exact public address before enabling Google Maps.
