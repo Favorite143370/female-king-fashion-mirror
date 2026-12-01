@@ -1,5 +1,4 @@
 {
-  "$schema": "node_modules/wrangler/config-schema.json",
   "name": "female-king-fashion-mirror",
   "main": "./worker.js",
   "compatibility_date": "2026-11-28",

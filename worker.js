@@ -1,4 +1,4 @@
-const FORM_SUBMIT_URL = "https://formsubmit.co/femalekingfashionmirror@gmail.com";
+const FORM_SUBMIT_URL = "https://formsubmit.co/ajax/femalekingfashionmirror@gmail.com";
 const TURNSTILE_VERIFY_URL = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
 
 function errorPage(message, status) {
@@ -99,46 +99,32 @@ export default {
     }
 
     formData.delete("cf-turnstile-response");
+    formData.delete("_next");
 
     const thankYouUrl = new URL("../thank-you.html", siteUrl);
-    formData.set("_next", thankYouUrl.href);
     formData.set("_captcha", "false");
 
-    const formSubmitData = new URLSearchParams();
+    const formSubmitData = Object.create(null);
     for (const [name, value] of formData.entries()) {
       if (typeof value !== "string") {
         return errorPage("This form contains an unsupported field. Please contact us for help.", 400);
       }
-      formSubmitData.append(name, value);
+      formSubmitData[name] = value;
     }
 
     let formSubmitResponse;
     try {
       formSubmitResponse = await fetch(FORM_SUBMIT_URL, {
         method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: formSubmitData,
-        redirect: "manual"
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json"
+        },
+        body: JSON.stringify(formSubmitData)
       });
     } catch (error) {
       console.error("Could not forward the appointment request to FormSubmit.");
       return errorPage("We couldn't send your request just now. Please try again later.", 502);
-    }
-
-    if (formSubmitResponse.status >= 300 && formSubmitResponse.status < 400) {
-      const location = formSubmitResponse.headers.get("Location");
-      if (!location) {
-        console.error("FormSubmit returned a redirect without a Location header.");
-        return errorPage("We couldn't confirm that your request was received. Please contact us before submitting again.", 502);
-      }
-
-      const destination = new URL(location, FORM_SUBMIT_URL);
-      if (destination.origin !== siteUrl.origin || destination.pathname !== thankYouUrl.pathname) {
-        console.error("FormSubmit returned an unexpected redirect.");
-        return errorPage("We couldn't confirm that your request was received. Please contact us before submitting again.", 502);
-      }
-
-      return Response.redirect(thankYouUrl.href, 303);
     }
 
     if (!formSubmitResponse.ok) {
@@ -146,12 +132,23 @@ export default {
       return errorPage("We couldn't send your request just now. Please try again later.", 502);
     }
 
-    return new Response(formSubmitResponse.body, {
-      status: formSubmitResponse.status,
-      headers: {
-        "Content-Type": formSubmitResponse.headers.get("Content-Type") || "text/html; charset=utf-8",
-        "Cache-Control": "no-store"
-      }
-    });
+    let formSubmitResult;
+    try {
+      formSubmitResult = await formSubmitResponse.json();
+    } catch (error) {
+      console.error("FormSubmit returned a non-JSON response.");
+      return errorPage("We couldn't confirm that your request was received. Please contact us before submitting again.", 502);
+    }
+
+    if (
+      !formSubmitResult ||
+      typeof formSubmitResult !== "object" ||
+      (formSubmitResult.success !== true && formSubmitResult.success !== "true")
+    ) {
+      console.error("FormSubmit did not confirm the appointment submission.");
+      return errorPage("We couldn't confirm that your request was received. Please contact us before submitting again.", 502);
+    }
+
+    return Response.redirect(thankYouUrl.href, 303);
   }
 };
