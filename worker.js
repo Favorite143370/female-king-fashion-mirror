@@ -128,7 +128,19 @@ export default {
     }
 
     if (!formSubmitResponse.ok) {
-      console.error("FormSubmit returned HTTP", formSubmitResponse.status);
+      const retryAfter = formSubmitResponse.headers.get("Retry-After");
+      console.error(
+        "FormSubmit returned HTTP",
+        formSubmitResponse.status,
+        "Retry-After:",
+        retryAfter || "not provided"
+      );
+      if (formSubmitResponse.status === 429) {
+        return errorPage(
+          "FormSubmit is temporarily limiting appointment submissions. Please wait before trying again. If you have already submitted, check your email before resubmitting.",
+          429
+        );
+      }
       return errorPage("We couldn't send your request just now. Please try again later.", 502);
     }
 
