@@ -1,4 +1,4 @@
-const FORM_SUBMIT_URL = "https://formsubmit.co/ajax/femalekingfashionmirror@gmail.com";
+const FORM_SUBMIT_URL = "https://formsubmit.app/f/ngvwmne7nf";
 const TURNSTILE_VERIFY_URL = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
 
 function errorPage(message, status) {
@@ -102,14 +102,10 @@ export default {
     formData.delete("_next");
 
     const thankYouUrl = new URL("../thank-you.html", siteUrl);
-    formData.set("_captcha", "false");
-
-    const formSubmitData = Object.create(null);
-    for (const [name, value] of formData.entries()) {
+    for (const [, value] of formData.entries()) {
       if (typeof value !== "string") {
         return errorPage("This form contains an unsupported field. Please contact us for help.", 400);
       }
-      formSubmitData[name] = value;
     }
 
     let formSubmitResponse;
@@ -117,27 +113,27 @@ export default {
       formSubmitResponse = await fetch(FORM_SUBMIT_URL, {
         method: "POST",
         headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json"
+          Accept: "application/json",
+          Origin: siteUrl.origin
         },
-        body: JSON.stringify(formSubmitData)
+        body: formData
       });
     } catch (error) {
-      console.error("Could not forward the appointment request to FormSubmit.");
+      console.error("Could not forward the appointment request to FormSubmit.app.");
       return errorPage("We couldn't send your request just now. Please try again later.", 502);
     }
 
     if (!formSubmitResponse.ok) {
       const retryAfter = formSubmitResponse.headers.get("Retry-After");
       console.error(
-        "FormSubmit returned HTTP",
+        "FormSubmit.app returned HTTP",
         formSubmitResponse.status,
         "Retry-After:",
         retryAfter || "not provided"
       );
       if (formSubmitResponse.status === 429) {
         return errorPage(
-          "FormSubmit is temporarily limiting appointment submissions. Please wait before trying again. If you have already submitted, check your email before resubmitting.",
+          "FormSubmit.app is temporarily limiting appointment submissions. Please wait before trying again. If you have already submitted, check your email before resubmitting.",
           429
         );
       }
@@ -148,16 +144,16 @@ export default {
     try {
       formSubmitResult = await formSubmitResponse.json();
     } catch (error) {
-      console.error("FormSubmit returned a non-JSON response.");
+      console.error("FormSubmit.app returned a non-JSON response.");
       return errorPage("We couldn't confirm that your request was received. Please contact us before submitting again.", 502);
     }
 
     if (
       !formSubmitResult ||
       typeof formSubmitResult !== "object" ||
-      (formSubmitResult.success !== true && formSubmitResult.success !== "true")
+      formSubmitResult.ok !== true
     ) {
-      console.error("FormSubmit did not confirm the appointment submission.");
+      console.error("FormSubmit.app did not confirm the appointment submission.");
       return errorPage("We couldn't confirm that your request was received. Please contact us before submitting again.", 502);
     }
 
