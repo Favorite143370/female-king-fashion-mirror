@@ -92,6 +92,8 @@
 
             <a href="#services">Services</a>
 
+            <a href="training-gallery.html">Training Gallery</a>
+
             <a href="#appointment">Book an appointment</a>
 
             <a href="#reviews">Reviews</a>
@@ -217,17 +219,14 @@
                     <br>
                     <em>Made for expression.</em>
                 </h2>
-                <p>
-                    Female King Fashion Mirror is a fashion brand
-                    built around creativity, craftsmanship and
-                    confidence. From custom outfits to fabrics,
-                    gown rentals and training, our aim is to help
-                    people express themselves through style.
-                </p>
-                <p class="tiny-note">
-                    Replace this paragraph with the founder’s
-                    personal story whenever you are ready.
-                </p>
+                <div class="brand-story-copy">
+                    <p>Female King Fashion Mirror was born from a childhood dream of establishing a fashion school where creativity and talent could flourish. The brand's name was revealed to me at a young age, long before the dream became a reality.</p>
+                    <p>My journey began with cutting and designing pieces of paper, a talent my mother recognised and encouraged. Through different stages of apprenticeship, paid sewing work, personal savings and the unwavering support of my family, I pursued further fashion training, developing expertise in advanced sewing and specialised garment-making techniques.</p>
+                    <p>After completing my advanced training, I began working independently from home, officially registered the business with the Corporate Affairs Commission (CAC), and gradually saved towards establishing my own fashion studio.</p>
+                    <p>After six months of opening my shop, I welcomed my first two apprentices, a number that later grew to three, bringing me closer to my childhood dream of establishing a fashion school.</p>
+                    <p>Today, Female King Fashion Mirror is built on passion, resilience and a commitment to excellence. We aspire to build a reputable fashion brand rooted in creativity, craftsmanship and confidence. From custom outfits to fabrics, gown rentals and fashion training, our aim is to help people express themselves through style while building a reputable training institution that empowers the next generation of fashion entrepreneurs.</p>
+                    <p class="brand-story-final">Our journey is still unfolding, but our vision is clear, our purpose is strong, and our commitment to excellence remains unwavering.</p>
+                </div>
                 <a class="under-link whatsapp-link" href="#contact">
                     Get to know us ↗
                 </a>
@@ -387,6 +386,10 @@
                             training for aspiring creatives.
                         </p>
 
+                        <a class="under-link training-gallery-link" href="training-gallery.html">
+                            Explore our Training Gallery ↗
+                        </a>
+
                     </article>
 
                 </div>
@@ -423,17 +426,17 @@
 
                 <div class="form-group">
                     <label for="appointment-name">Full name</label>
-                    <input type="text" id="appointment-name" name="Customer Name" autocomplete="name" required>
+                    <input type="text" id="appointment-name" name="Customer Name" autocomplete="name" maxlength="120" required>
                 </div>
 
                 <div class="form-group">
                     <label for="appointment-phone">Phone number</label>
-                    <input type="tel" id="appointment-phone" name="Phone Number" autocomplete="tel" placeholder="e.g. 08012345678" required>
+                    <input type="tel" id="appointment-phone" name="Phone Number" autocomplete="tel" maxlength="32" placeholder="e.g. 08012345678" required>
                 </div>
 
                 <div class="form-group">
                     <label for="appointment-email">Email address</label>
-                    <input type="email" id="appointment-email" name="Customer Email" autocomplete="email" required>
+                    <input type="email" id="appointment-email" name="Customer Email" autocomplete="email" maxlength="254" required>
                 </div>
 
                 <div class="form-group">
@@ -466,7 +469,7 @@
 
                 <div class="form-group full-width">
                     <label for="appointment-details">Tell us about your desired outfit</label>
-                    <textarea id="appointment-details" name="Outfit Description" rows="5" placeholder="Describe the style, occasion, fabric or design you have in mind."></textarea>
+                    <textarea id="appointment-details" name="Outfit Description" rows="5" maxlength="2000" placeholder="Describe the style, occasion, fabric or design you have in mind."></textarea>
                 </div>
 
                 <div class="form-group full-width consent">
@@ -785,7 +788,7 @@
 
                 <p>
                     Real experiences from customers who have
-                    worked with us.
+                    patronized us.
                 </p>
 
             </div>
@@ -799,8 +802,7 @@
 
 
             <p class="tiny-note">
-                Customer photos and reviews should only be
-                published with the customer’s permission.
+                All customer photos and reviews are published with their consent
             </p>
 
         </section>

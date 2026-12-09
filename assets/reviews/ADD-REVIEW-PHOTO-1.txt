@@ -1,1 +1,0 @@
-Optional customer photo for review 1. Add review-1.jpg and update the review data in script.js. Only use customer photos with their permission.

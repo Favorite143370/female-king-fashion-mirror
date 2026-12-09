@@ -1,9 +1,57 @@
-worker.js
-wrangler.jsonc
-README.md
-EDITING-GUIDE.txt
-.gitignore
-.assetsignore
-.git/
-.vscode/
-node_modules/
+# Worker source and deployment configuration
+/worker.js
+/_worker.js
+/wrangler.jsonc
+/wrangler.toml
+
+# Internal project documentation and ignore rules
+/README.md
+/EDITING-GUIDE.txt
+/.gitignore
+/.assetsignore
+
+# Git, local credentials, and Wrangler state
+/.git/
+**/.git/
+/.env
+.env.*
+.dev.vars
+.dev.vars.*
+/.wrangler/
+/.secrets/
+/.ssh/
+/.aws/
+/.npmrc
+/.netrc
+**/node_modules/
+
+# Editor and operating-system metadata
+/.vscode/
+/.idea/
+/.github/
+*.code-workspace
+.DS_Store
+Thumbs.db
+
+# Temporary, backup, and log files
+*.log
+*.tmp
+*.temp
+*.bak
+*.backup
+*.backup.*
+*.old
+*.save
+*.orig
+*.rej
+*.swp
+*.swo
+*~
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Upload guidance is not public website content
+/assets/collections/*/ADD-PHOTOS-HERE.txt
+/assets/reviews/ADD-REVIEW-PHOTO-*.txt

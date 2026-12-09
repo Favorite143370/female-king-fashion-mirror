@@ -1,3 +1,0 @@
-Add up to five photos for Fabrics and materials in this folder.
-Use these exact names: fabrics-1.jpg, fabrics-2.jpg, fabrics-3.jpg, fabrics-4.jpg, fabrics-5.jpg.
-You can use .jpg, .jpeg, .png or .webp; if you change extensions, update the matching image paths in script.js.

@@ -1,9 +1,0 @@
-Add up to five Hoodies and Joggers photos in this folder.
-The website currently uses these filenames:
-- jogger.jpg
-- jogger-1.png
-- jogger-2.png
-- jogger-3.jpg
-- jogger-4.jpg
-
-If you replace an image, keep its filename and extension or update the matching paths in script.js.

@@ -1,6 +1,6 @@
 /* WEBSITE SETTINGS: update the values in this section before publishing. */
 const BUSINESS = {
-  whatsapp: "2348112623375", // international format, digits only
+  whatsapp: "2349018160955", // international format, digits only
   address: "100 Owerri Road, Okigwe 470103, Imo, Nigeria",
   facebook: "https://web.facebook.com/phinamiracle.chinma",
   tiktok: "https://www.tiktok.com/@phinamiraclechinma39",
@@ -32,6 +32,35 @@ const appointmentForm = document.querySelector('.appointment-form');
 if (appointmentForm) {
   const redirectField = appointmentForm.querySelector('input[name="_next"]');
   if (redirectField) redirectField.value = new URL('thank-you.html', window.location.href).href;
+
+  const appointmentSubmitButton = appointmentForm.querySelector('button[type="submit"]');
+  if (appointmentSubmitButton) {
+    const originalButtonText = appointmentSubmitButton.textContent;
+    let restoreButtonTimer;
+
+    const restoreSubmitButton = () => {
+      window.clearTimeout(restoreButtonTimer);
+      appointmentSubmitButton.disabled = false;
+      appointmentSubmitButton.textContent = originalButtonText;
+    };
+
+    appointmentForm.addEventListener('submit', event => {
+      if (!appointmentForm.checkValidity()) return;
+
+      const turnstileResponse = appointmentForm.querySelector('[name="cf-turnstile-response"]');
+      if (!turnstileResponse || !turnstileResponse.value.trim()) return;
+
+      appointmentSubmitButton.disabled = true;
+      appointmentSubmitButton.textContent = 'Submitting request...';
+      restoreButtonTimer = window.setTimeout(restoreSubmitButton, 30000);
+
+      window.setTimeout(() => {
+        if (event.defaultPrevented) restoreSubmitButton();
+      }, 0);
+    });
+
+    window.addEventListener('pageshow', restoreSubmitButton);
+  }
 }
 
 // Build five image slots per collection. Add the named files in assets/collections/<category>/.
@@ -130,11 +159,15 @@ imageViewer.addEventListener('click', event => {
 document.getElementById('year').textContent = new Date().getFullYear();
 const appointmentDate = document.getElementById('appointment-date');
 if (appointmentDate) {
-  const today = new Date();
-  const localToday = new Date(today.getTime() - today.getTimezoneOffset() * 60000)
-    .toISOString()
-    .slice(0, 10);
-  appointmentDate.min = localToday;
+  const dateParts = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'Africa/Lagos',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit'
+  }).formatToParts(new Date());
+  const dateValues = {};
+  dateParts.forEach(part => { dateValues[part.type] = part.value; });
+  appointmentDate.min = `${dateValues.year}-${dateValues.month}-${dateValues.day}`;
 }
 
 const measurementGarment = document.getElementById('measurement-garment');

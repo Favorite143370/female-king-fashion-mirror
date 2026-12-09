@@ -1,3 +1,0 @@
-Add up to five photos for Wedding gowns in this folder.
-Use these exact names: wedding-1.jpg, wedding-2.jpg, wedding-3.jpg, wedding-4.jpg, wedding-5.jpg.
-You can use .jpg, .jpeg, .png or .webp; if you change extensions, update the matching image paths in script.js.
